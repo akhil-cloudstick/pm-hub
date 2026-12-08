@@ -1,0 +1,42 @@
+.th-row-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.th-note-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface-2);
+}
+.th-note-head {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.th-note-head b {
+  font-size: 0.94rem;
+  color: var(--ink);
+}
+.th-note-head span {
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+.th-note-body {
+  font-size: 0.85rem;
+  color: var(--ink);
+  margin: 0;
+}
+.th-note-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.th-note-empty {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin: 0;
+}

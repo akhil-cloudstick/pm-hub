@@ -1,0 +1,43 @@
+.th-tlist-wrap {
+  overflow-x: auto;
+}
+.th-tlist {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+.th-tlist th {
+  text-align: left;
+  font-size: 0.74rem;
+  color: var(--muted);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+}
+.th-tlist td {
+  padding: 10px 10px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+  color: var(--ink);
+}
+.th-tlist tr:last-child td {
+  border-bottom: none;
+}
+.th-tlist tr:hover td {
+  background: var(--surface-2);
+}
+.th-tname {
+  font-weight: 600;
+}
+.th-indent-0 {
+  padding-left: 10px;
+}
+.th-indent-1 {
+  padding-left: 32px;
+}
+.th-indent-2 {
+  padding-left: 50px;
+  font-weight: 400;
+}

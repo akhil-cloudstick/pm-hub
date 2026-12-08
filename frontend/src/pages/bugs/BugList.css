@@ -1,0 +1,46 @@
+.th-row-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.th-bug-actions {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.th-add-bug {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.th-add-bug-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.th-add-bug-row input {
+  flex: 1;
+  min-width: 150px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 0.85rem;
+}
+.th-add-bug textarea {
+  width: 100%;
+  min-height: 60px;
+  resize: vertical;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 0.85rem;
+}
+.th-add-bug-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}

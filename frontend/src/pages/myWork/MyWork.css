@@ -1,0 +1,19 @@
+.th-row-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.th-my-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.th-handoff-warning {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--warn);
+  background: var(--warn-soft);
+  border-radius: 8px;
+  padding: 5px 10px;
+  margin-left: 40px;
+}

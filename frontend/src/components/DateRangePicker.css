@@ -1,0 +1,95 @@
+.th-dr {
+  position: relative;
+  display: inline-block;
+}
+.th-dr-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px;
+  border-radius: 9px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-card);
+}
+.th-dr-btn svg {
+  width: 14px;
+  height: 14px;
+  opacity: 0.7;
+}
+.th-dr-pop {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 30;
+  width: 266px;
+  border-radius: 13px;
+  padding: 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-pop);
+}
+.th-dr-calhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.th-dr-calgrid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 3px;
+  font-size: 0.72rem;
+  text-align: center;
+}
+.th-dr-dow {
+  font-weight: 700;
+  padding: 3px 0;
+  color: var(--muted);
+}
+.th-dr-calgrid button {
+  border: none;
+  background: transparent;
+  padding: 5px 0;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 0.72rem;
+  color: var(--ink);
+  font-weight: 600;
+}
+.th-dr-calgrid button.sel-day {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.th-dr-calgrid button.in-range {
+  background: var(--accent-soft);
+}
+.th-dr-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 10px;
+}
+.th-dr-actions button {
+  border: none;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.th-dr-actions button.primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.th-dr-actions button.ghost {
+  background: transparent;
+  color: var(--muted);
+}

@@ -1,0 +1,55 @@
+.th-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  border-radius: 9px;
+  font-weight: 700;
+  font-size: 0.83rem;
+  cursor: pointer;
+  padding: 8px 14px;
+}
+
+.th-btn-primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: var(--shadow-card);
+}
+.th-btn-primary:hover {
+  background: var(--accent-strong);
+}
+.th-btn-primary:disabled {
+  background: var(--surface-2);
+  color: var(--muted);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.th-btn-ghost {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+.th-btn-ghost:hover {
+  background: var(--surface-2);
+}
+
+.th-btn-small {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 7px;
+  padding: 5px 10px;
+  font-size: 0.76rem;
+}
+.th-btn-small:hover {
+  background: var(--surface-2);
+}
+.th-btn-small-good {
+  border-color: var(--good);
+  color: var(--good);
+}
+.th-btn-small-bad {
+  border-color: var(--bad);
+  color: var(--bad);
+}

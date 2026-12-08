@@ -1,0 +1,81 @@
+.th-row-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.th-skill-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface-2);
+}
+.th-skill-meta {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.th-skill-meta b {
+  font-size: 0.92rem;
+  color: var(--ink);
+}
+.th-skill-meta span {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.th-fix-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface-2);
+}
+.th-fix-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.th-fix-actions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.th-diff {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  font-size: 0.78rem;
+  font-family: ui-monospace, 'JetBrains Mono', monospace;
+  white-space: pre-wrap;
+}
+.th-diff-old,
+.th-diff-new {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px;
+  color: var(--ink);
+}
+.th-diff-old {
+  border-left: 3px solid var(--bad);
+}
+.th-diff-new {
+  border-left: 3px solid var(--good);
+}
+.th-fix-why {
+  font-size: 0.84rem;
+  color: var(--muted);
+  margin: 0;
+}
+.th-fix-empty {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin: 0;
+}
