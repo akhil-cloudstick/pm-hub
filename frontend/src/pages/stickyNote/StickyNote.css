@@ -22,7 +22,7 @@ body {
   color: var(--ink);
   background: var(--surface-2);
   border: 1px solid var(--line);
-  border-radius: 4px;
+  border-radius: 8px;
   padding: 8px;
 }
 
@@ -36,7 +36,7 @@ body {
   font: inherit;
   font-size: 0.78rem;
   padding: 6px 12px;
-  border-radius: 4px;
+  border-radius: 8px;
   border: 1px solid var(--line);
   background: var(--surface);
   color: var(--ink);

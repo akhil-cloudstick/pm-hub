@@ -5,18 +5,16 @@
 .th-dr-btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 10px;
-  border-radius: 4px;
-  font-size: 0.8rem;
+  gap: 7px;
+  padding: 7px 12px;
+  border-radius: 9px;
+  font-size: 0.82rem;
   font-weight: 600;
   cursor: pointer;
   border: 1px solid var(--line);
   background: var(--surface);
   color: var(--ink);
-}
-.th-dr-btn:hover {
-  border-color: var(--accent);
+  box-shadow: var(--shadow-card);
 }
 .th-dr-btn svg {
   width: 14px;
@@ -25,12 +23,12 @@
 }
 .th-dr-pop {
   position: absolute;
-  top: calc(100% + 6px);
+  top: calc(100% + 8px);
   right: 0;
   z-index: 30;
   width: 266px;
-  border-radius: 5px;
-  padding: 12px;
+  border-radius: 13px;
+  padding: 14px;
   background: var(--surface);
   border: 1px solid var(--line);
   box-shadow: var(--shadow-pop);

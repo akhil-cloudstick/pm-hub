@@ -1,28 +1,27 @@
 .th-item-row {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 7px 9px;
-  border-radius: 4px;
-  background: var(--surface);
+  gap: 11px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--surface-2);
   border: 1px solid var(--line);
 }
 .th-item-row:hover {
-  border-color: var(--accent);
+  border-color: var(--accent-soft);
 }
 .th-item-who {
-  width: 24px;
-  height: 24px;
-  border-radius: 4px;
+  width: 29px;
+  height: 29px;
+  border-radius: 9px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.62rem;
+  font-size: 0.68rem;
   font-weight: 800;
   flex-shrink: 0;
-  background: var(--accent);
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
   color: var(--accent-ink);
-  font-family: ui-monospace, 'JetBrains Mono', monospace;
 }
 .th-item-meta {
   flex: 1;
@@ -30,15 +29,15 @@
 }
 .th-item-meta b {
   display: block;
-  font-size: 0.84rem;
-  font-weight: 600;
+  font-size: 0.86rem;
+  font-weight: 700;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
   color: var(--ink);
 }
 .th-item-meta span {
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   color: var(--muted);
 }
 .th-item-actions {

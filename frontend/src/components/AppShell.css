@@ -16,12 +16,12 @@
   position: relative;
 }
 .th-page {
-  max-width: 1100px;
+  max-width: 1060px;
   margin: 0 auto;
-  padding: 18px 22px 50px;
+  padding: 28px 26px 60px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 22px;
 }
 .th-page-head {
   display: flex;
@@ -31,36 +31,35 @@
   flex-wrap: wrap;
 }
 .th-page-head h2 {
-  margin: 0 0 3px;
-  font-size: 1.2rem;
-  font-weight: 800;
+  margin: 0 0 4px;
+  font-size: 1.5rem;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   letter-spacing: -0.01em;
   color: var(--ink);
 }
 .th-page-head p {
   margin: 0;
-  font-size: 0.8rem;
+  font-size: 0.88rem;
   color: var(--muted);
 }
 .th-toolbar {
   display: flex;
-  gap: 8px;
+  gap: 9px;
   flex-wrap: wrap;
   align-items: center;
 }
 
 .th-statusbar {
   flex-shrink: 0;
-  height: 24px;
-  background: var(--surface-2);
+  height: 26px;
+  background: var(--surface);
   border-top: 1px solid var(--line);
   display: flex;
   align-items: center;
   gap: 14px;
-  padding: 0 12px;
-  font-size: 0.7rem;
+  padding: 0 14px;
+  font-size: 0.74rem;
   color: var(--muted);
-  font-family: ui-monospace, 'JetBrains Mono', monospace;
 }
 .th-statusbar .dot {
   width: 6px;

@@ -9,7 +9,7 @@
   gap: 12px;
   padding: 10px 12px;
   border: 1px solid var(--line);
-  border-radius: 5px;
+  border-radius: 10px;
   background: var(--surface-2);
 }
 .th-skill-actions {
@@ -38,7 +38,7 @@
   gap: 10px;
   padding: 12px;
   border: 1px solid var(--line);
-  border-radius: 5px;
+  border-radius: 10px;
   background: var(--surface-2);
 }
 .th-request-fix-form {
@@ -60,7 +60,7 @@
   color: var(--ink);
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 4px;
+  border-radius: 8px;
   padding: 8px 10px;
   min-height: 56px;
   resize: vertical;
@@ -93,7 +93,7 @@
 .th-diff-new {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 4px;
+  border-radius: 8px;
   padding: 10px;
   color: var(--ink);
 }

@@ -1,16 +1,20 @@
 {
-  "name": "frontend",
+  "name": "team-hub",
   "private": true,
   "version": "0.0.0",
   "type": "module",
+  "main": "electron/app.js",
   "scripts": {
     "dev": "vite --port 5180",
+    "start": "concurrently \"npm:start-react\" \"npm:start-electron\"",
+    "start-react": "npm run dev",
+    "start-electron": "wait-on tcp:5180 && cross-env ELECTRON_START_URL=http://localhost:5180 electron .",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "check:colors": "node scripts/check-no-hardcoded-colors.mjs",
     "preview": "vite preview",
-    "electron": "electron electron/main.cjs",
-    "electron:dev": "concurrently -k \"npm:dev\" \"wait-on tcp:5180 && electron electron/main.cjs\""
+    "dist": "npm run build && electron-builder",
+    "dist:win": "npm run build && electron-builder --win"
   },
   "dependencies": {
     "react": "^19.3.1",
@@ -23,10 +27,26 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",
     "concurrently": "^9.1.0",
+    "cross-env": "^10.1.0",
     "electron": "^33.2.0",
+    "electron-builder": "^26.0.12",
     "oxlint": "^1.94.0",
     "typescript": "~7.0.2",
     "vite": "^8.4.0",
     "wait-on": "^8.0.1"
+  },
+  "build": {
+    "appId": "com.cloudhouse.teamhub",
+    "productName": "Team Hub",
+    "files": [
+      "electron/**/*",
+      "dist/**/*"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "win": {
+      "target": "nsis"
+    }
   }
 }
