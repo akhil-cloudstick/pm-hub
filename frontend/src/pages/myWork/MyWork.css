@@ -17,3 +17,39 @@
   padding: 5px 10px;
   margin-left: 40px;
 }
+.th-mywork-actions {
+  display: flex;
+  gap: 6px;
+}
+.th-mywork-empty {
+  color: var(--muted);
+  font-size: 0.82rem;
+  padding: 4px 0;
+}
+.th-done-form,
+.th-reassign-list {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.th-done-form input {
+  flex: 1;
+  min-width: 200px;
+  font: inherit;
+  font-size: 0.84rem;
+  color: var(--ink);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 7px 9px;
+}
+.th-done-actions {
+  display: flex;
+  gap: 8px;
+}
+.th-reassign-hint {
+  margin: 0 0 8px;
+  font-size: 0.78rem;
+  color: var(--muted);
+}

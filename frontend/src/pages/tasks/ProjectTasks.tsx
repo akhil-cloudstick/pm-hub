@@ -1,9 +1,12 @@
+import { useState } from 'react';
 import { Panel } from '../../components/Panel';
 import { Badge, type BadgeTone } from '../../components/Badge';
 import { Button } from '../../components/Button';
 import { Select } from '../../components/Select';
 import { ProgressBar } from '../../components/ProgressBar';
-import { TASK_ROWS, type TaskRow } from '../../data/tasks';
+import { useToast } from '../../components/Toast';
+import { useAppData } from '../../data/store/AppDataProvider';
+import type { TaskRow } from '../../data/tasks';
 import './ProjectTasks.css';
 
 const STATUS_LABEL: Record<TaskRow['status'], { label: string; tone: BadgeTone }> = {
@@ -14,6 +17,25 @@ const STATUS_LABEL: Record<TaskRow['status'], { label: string; tone: BadgeTone }
 };
 
 export function ProjectTasks() {
+  const { show } = useToast();
+  const { tasks, addTask } = useAppData();
+  const [showAdd, setShowAdd] = useState(false);
+  const [name, setName] = useState('');
+  const [assignee, setAssignee] = useState('');
+
+  function submit() {
+    const n = name.trim();
+    if (!n) {
+      show('Give the task a name first');
+      return;
+    }
+    addTask({ level: 1, name: `Task — ${n}`, assignee: assignee.trim() || 'Unassigned', status: 'not-started', percent: 0, updated: 'just now' });
+    show('Task added');
+    setName('');
+    setAssignee('');
+    setShowAdd(false);
+  }
+
   return (
     <>
       <div className="th-page-head">
@@ -27,9 +49,28 @@ export function ProjectTasks() {
             <option value="v21">v2.1 Release</option>
             <option value="onboarding">Client onboarding</option>
           </Select>
-          <Button variant="primary">+ Add task</Button>
+          <Button variant="primary" onClick={() => setShowAdd((v) => !v)}>
+            + Add task
+          </Button>
         </div>
       </div>
+
+      {showAdd && (
+        <Panel title="Add task">
+          <div className="th-add-task-form">
+            <input placeholder="Task name" value={name} onChange={(e) => setName(e.target.value)} />
+            <input placeholder="Assignee (optional)" value={assignee} onChange={(e) => setAssignee(e.target.value)} />
+            <div className="th-add-task-actions">
+              <Button variant="ghost" onClick={() => setShowAdd(false)}>
+                Cancel
+              </Button>
+              <Button variant="primary" onClick={submit}>
+                Save task
+              </Button>
+            </div>
+          </div>
+        </Panel>
+      )}
 
       <Panel>
         <div className="th-tlist-wrap">
@@ -44,7 +85,7 @@ export function ProjectTasks() {
               </tr>
             </thead>
             <tbody>
-              {TASK_ROWS.map((row) => {
+              {tasks.map((row) => {
                 const status = STATUS_LABEL[row.status];
                 return (
                   <tr key={row.id}>

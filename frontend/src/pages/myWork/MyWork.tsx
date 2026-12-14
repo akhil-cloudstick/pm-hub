@@ -6,39 +6,64 @@ import { Button } from '../../components/Button';
 import { Select } from '../../components/Select';
 import { DailyUpdateForm } from '../../components/DailyUpdateForm';
 import { useToast } from '../../components/Toast';
-import { ASSIGNED_WORK, UNASSIGNED_WORK, type WorkItem } from '../../data/myWork';
+import { useAppData } from '../../data/store/AppDataProvider';
+import { useRole } from '../../theme/RoleProvider';
+import { MEMBERS } from '../../data/members';
+import type { WorkItem } from '../../data/myWork';
 import './MyWork.css';
 
 export function MyWork() {
   const { show } = useToast();
-  const [assigned, setAssigned] = useState<WorkItem[]>(ASSIGNED_WORK);
-  const [unassigned, setUnassigned] = useState<WorkItem[]>(UNASSIGNED_WORK);
+  const { user } = useRole();
+  const { assigned, unassigned, claimWork, startWork, finishWork, reassignWork } = useAppData();
   const [showUpdateForm, setShowUpdateForm] = useState(false);
+  const [doneFor, setDoneFor] = useState<WorkItem | null>(null);
+  const [summary, setSummary] = useState('');
+  const [reassignFor, setReassignFor] = useState<WorkItem | null>(null);
 
   function claim(item: WorkItem) {
-    // Simulated server race: the second claim this session always conflicts,
-    // mirroring Flow B's "taken by Asha" conflict message in plain UI.
-    if (item.id === 'u3') {
-      show('Already claimed by Meera Nair — try another item');
-      return;
-    }
-    setUnassigned((prev) => prev.filter((w) => w.id !== item.id));
-    setAssigned((prev) => [...prev, { ...item, status: 'in-progress' }]);
-    show(`Claimed "${item.title}"`);
+    const result = claimWork(item);
+    show(result.message);
   }
 
-  function start(item: WorkItem) {
-    setAssigned((prev) => prev.map((w) => (w.id === item.id ? { ...w, status: 'in-progress' } : w)));
-    show('Started');
+  function finish() {
+    if (!doneFor) return;
+    finishWork(doneFor, summary);
+    show('Marked done');
+    setDoneFor(null);
+    setSummary('');
+  }
+
+  function doReassign(toName: string) {
+    if (!reassignFor) return;
+    reassignWork(reassignFor, toName);
+    show(`Reassigned to ${toName}`);
+    setReassignFor(null);
   }
 
   function statusBadge(item: WorkItem) {
-    if (item.status === 'in-progress') return <Badge tone="good">In progress</Badge>;
     if (item.status === 'pending') return <Badge tone="warn">Pending</Badge>;
+    if (item.status === 'in-progress') {
+      return (
+        <div className="th-mywork-actions">
+          <Button variant="small-good" onClick={() => setDoneFor(item)}>
+            Done
+          </Button>
+          <Button variant="small" onClick={() => setReassignFor(item)}>
+            Reassign
+          </Button>
+        </div>
+      );
+    }
     return (
-      <Button variant="small-good" onClick={() => start(item)}>
-        Start
-      </Button>
+      <div className="th-mywork-actions">
+        <Button variant="small-good" onClick={() => startWork(item)}>
+          Start
+        </Button>
+        <Button variant="small" onClick={() => setReassignFor(item)}>
+          Reassign
+        </Button>
+      </div>
     );
   }
 
@@ -47,7 +72,7 @@ export function MyWork() {
       <div className="th-page-head">
         <div>
           <h2>My Work</h2>
-          <p>Signed in as Ravi Kumar · Developer</p>
+          <p>Signed in as {user.name} · {user.role === 'developer' ? 'Developer' : user.role}</p>
         </div>
         <div className="th-toolbar">
           <Select defaultValue="all">
@@ -67,16 +92,52 @@ export function MyWork() {
         </Panel>
       )}
 
+      {doneFor && (
+        <Panel title={`Mark "${doneFor.title}" done`}>
+          <div className="th-done-form">
+            <input
+              autoFocus
+              placeholder="One-line summary of what was finished"
+              value={summary}
+              onChange={(e) => setSummary(e.target.value)}
+            />
+            <div className="th-done-actions">
+              <Button variant="ghost" onClick={() => setDoneFor(null)}>
+                Cancel
+              </Button>
+              <Button variant="primary" onClick={finish}>
+                Mark done
+              </Button>
+            </div>
+          </div>
+        </Panel>
+      )}
+
+      {reassignFor && (
+        <Panel title={`Reassign "${reassignFor.title}"`}>
+          <p className="th-reassign-hint">Picking a new assignee adds a handoff warning until it's cleared.</p>
+          <div className="th-reassign-list">
+            {MEMBERS.map((m) => (
+              <Button key={m.id} variant="small" onClick={() => doReassign(m.name)}>
+                {m.name}
+              </Button>
+            ))}
+            <Button variant="ghost" onClick={() => setReassignFor(null)}>
+              Cancel
+            </Button>
+          </div>
+        </Panel>
+      )}
+
       <Panel title="Assigned to me" action={<Badge tone="muted">{assigned.length} items</Badge>}>
         <div className="th-row-list">
           {assigned.map((item) => (
             <div key={item.id} className="th-my-item">
               <ItemRow avatarLabel="●" title={item.title} subtitle={item.subtitle} trailing={statusBadge(item)} />
-              {item.handoffWarning && (
-                <div className="th-handoff-warning">⚠ {item.handoffWarning}</div>
-              )}
+              {item.handoffWarning && <div className="th-handoff-warning">⚠ {item.handoffWarning}</div>}
             </div>
           ))}
+          {assigned.length === 0 && <p className="th-mywork-empty">Nothing assigned — claim something below.</p>}
         </div>
       </Panel>
 
@@ -95,6 +156,7 @@ export function MyWork() {
               }
             />
           ))}
+          {unassigned.length === 0 && <p className="th-mywork-empty">Nothing unclaimed right now.</p>}
         </div>
       </Panel>
     </>

@@ -24,7 +24,7 @@
   border: 1px solid var(--line);
   background: var(--surface);
   color: var(--ink);
-  border-radius: 8px;
+  border-radius: 4px;
   padding: 8px 10px;
   font-size: 0.85rem;
 }
@@ -35,7 +35,7 @@
   border: 1px solid var(--line);
   background: var(--surface);
   color: var(--ink);
-  border-radius: 8px;
+  border-radius: 4px;
   padding: 8px 10px;
   font-size: 0.85rem;
 }
@@ -43,4 +43,105 @@
   display: flex;
   justify-content: flex-end;
   gap: 8px;
+}
+
+.th-bug-search {
+  font: inherit;
+  font-size: 0.8rem;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 6px 9px;
+  min-width: 160px;
+}
+
+.th-attach-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.th-attach-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+}
+.th-attach-controls {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.th-attach-btn {
+  font-size: 0.76rem;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface-2);
+  color: var(--ink);
+  cursor: pointer;
+}
+.th-attach-btn:hover {
+  border-color: var(--accent);
+}
+.th-attach-link-input {
+  font: inherit;
+  font-size: 0.78rem;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 6px 9px;
+  min-width: 160px;
+}
+.th-attach-chips {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.th-attach-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.74rem;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 3px 6px;
+  color: var(--ink);
+}
+.th-attach-chip button {
+  border: none;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 0.85rem;
+  line-height: 1;
+}
+.th-attach-chip button:hover {
+  color: var(--bad);
+}
+
+.th-bug-num {
+  font-family: ui-monospace, 'JetBrains Mono', monospace;
+  color: var(--muted);
+}
+.th-bug-subtitle {
+  font-weight: 400;
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.th-bug-attach-cell {
+  display: flex;
+  gap: 4px;
+}
+.th-bug-none {
+  color: var(--muted);
+}
+.th-bug-empty {
+  text-align: center;
+  color: var(--muted);
+  padding: 20px 0;
 }

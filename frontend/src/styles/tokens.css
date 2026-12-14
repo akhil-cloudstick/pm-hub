@@ -25,6 +25,8 @@
   --shadow-side: 2px 0 20px rgba(0, 0, 0, 0.5);
   --shadow-pop: 0 20px 48px -10px rgba(0, 0, 0, 0.5);
   --shadow-chip: 0 2px 6px rgba(0, 0, 0, 0.35);
+  --overlay: rgba(0, 0, 0, 0.5);
+  --on-accent-tint: rgba(255, 255, 255, 0.22);
   color-scheme: dark;
 }
 
@@ -50,5 +52,7 @@
   --shadow-side: 2px 0 16px rgba(10, 25, 40, 0.06);
   --shadow-pop: 0 20px 48px -10px rgba(10, 25, 40, 0.22);
   --shadow-chip: 0 2px 6px rgba(10, 25, 40, 0.18);
+  --overlay: rgba(10, 25, 40, 0.35);
+  --on-accent-tint: rgba(255, 255, 255, 0.22);
   color-scheme: light;
 }

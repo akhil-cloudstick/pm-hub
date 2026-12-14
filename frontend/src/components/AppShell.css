@@ -1,20 +1,27 @@
-.th-app {
+.th-app-outer {
   display: flex;
+  flex-direction: column;
   height: 100vh;
   width: 100vw;
+}
+.th-app {
+  display: flex;
+  flex: 1;
+  min-height: 0;
 }
 
 .th-content {
   flex: 1;
   overflow-y: auto;
+  position: relative;
 }
 .th-page {
-  max-width: 1060px;
+  max-width: 1100px;
   margin: 0 auto;
-  padding: 28px 26px 60px;
+  padding: 18px 22px 50px;
   display: flex;
   flex-direction: column;
-  gap: 22px;
+  gap: 16px;
 }
 .th-page-head {
   display: flex;
@@ -24,20 +31,45 @@
   flex-wrap: wrap;
 }
 .th-page-head h2 {
-  margin: 0 0 4px;
-  font-size: 1.5rem;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  margin: 0 0 3px;
+  font-size: 1.2rem;
+  font-weight: 800;
   letter-spacing: -0.01em;
   color: var(--ink);
 }
 .th-page-head p {
   margin: 0;
-  font-size: 0.88rem;
+  font-size: 0.8rem;
   color: var(--muted);
 }
 .th-toolbar {
   display: flex;
-  gap: 9px;
+  gap: 8px;
   flex-wrap: wrap;
   align-items: center;
+}
+
+.th-statusbar {
+  flex-shrink: 0;
+  height: 24px;
+  background: var(--surface-2);
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 12px;
+  font-size: 0.7rem;
+  color: var(--muted);
+  font-family: ui-monospace, 'JetBrains Mono', monospace;
+}
+.th-statusbar .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--good);
+  display: inline-block;
+  margin-right: 5px;
+}
+.th-statusbar .sep {
+  opacity: 0.5;
 }

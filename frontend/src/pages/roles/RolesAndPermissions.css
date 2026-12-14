@@ -1,0 +1,40 @@
+.th-perm-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+}
+
+.th-perm-table th,
+.th-perm-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.th-perm-table thead th {
+  color: var(--muted);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-family: ui-monospace, 'JetBrains Mono', monospace;
+  font-weight: 600;
+}
+
+.th-perm-cell {
+  display: flex;
+  gap: 12px;
+}
+
+.th-perm-cell label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.th-perm-cell input[type='checkbox'] {
+  accent-color: var(--accent);
+  cursor: pointer;
+}

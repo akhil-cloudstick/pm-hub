@@ -1,45 +1,46 @@
 .th-stat-card {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 13px;
-  padding: 15px;
-  box-shadow: var(--shadow-card);
+  border-radius: 5px;
+  padding: 12px 14px;
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 2px;
 }
 .th-stat-icwrap {
-  width: 30px;
-  height: 30px;
-  border-radius: 9px;
-  background: var(--accent-soft);
-  color: var(--accent-strong);
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  background: var(--surface-2);
+  color: var(--accent);
   display: flex;
   align-items: center;
   justify-content: center;
   margin-bottom: 6px;
 }
 .th-stat-icwrap svg {
-  width: 16px;
-  height: 16px;
+  width: 14px;
+  height: 14px;
 }
 .th-stat-lbl {
-  font-size: 0.74rem;
+  font-size: 0.7rem;
   color: var(--muted);
   font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 .th-stat-val {
-  font-size: 1.6rem;
+  font-size: 1.5rem;
   font-weight: 800;
   margin-top: 2px;
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  letter-spacing: -0.01em;
+  font-family: ui-monospace, 'JetBrains Mono', monospace;
   color: var(--ink);
 }
 .th-stat-delta {
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 700;
   margin-top: 2px;
+  font-family: ui-monospace, 'JetBrains Mono', monospace;
 }
 .th-stat-delta-good {
   color: var(--good);

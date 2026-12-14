@@ -41,3 +41,24 @@
   padding-left: 50px;
   font-weight: 400;
 }
+.th-add-task-form {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.th-add-task-form input {
+  flex: 1;
+  min-width: 160px;
+  font: inherit;
+  font-size: 0.84rem;
+  color: var(--ink);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 7px 9px;
+}
+.th-add-task-actions {
+  display: flex;
+  gap: 8px;
+}

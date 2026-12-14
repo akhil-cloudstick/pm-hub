@@ -7,7 +7,8 @@ import { Tabs } from '../../components/Tabs';
 import { Select } from '../../components/Select';
 import { DateRangePicker } from '../../components/DateRangePicker';
 import { Button } from '../../components/Button';
-import { STUCK_WORK, WORKLOAD, RECENT_UPDATES } from '../../data/dashboard';
+import { useAppData } from '../../data/store/AppDataProvider';
+import { STUCK_WORK, WORKLOAD } from '../../data/dashboard';
 import './Dashboard.css';
 
 const ICONS = {
@@ -39,6 +40,9 @@ const ICONS = {
 
 export function Dashboard() {
   const [range, setRange] = useState('week');
+  const { tasks, bugs, fixRequests, activity } = useAppData();
+  const openTasks = tasks.filter((t) => t.status !== 'on-track' || t.percent < 100).length;
+  const openBugs = bugs.filter((b) => b.status !== 'closed').length;
 
   return (
     <>
@@ -69,10 +73,10 @@ export function Dashboard() {
       </div>
 
       <div className="th-stat-grid">
-        <StatCard icon={ICONS.tasks} label="Open tasks" value={38} delta="▲ 4 since Monday" deltaTone="good" />
-        <StatCard icon={ICONS.stuck} label="Stuck >2 days" value={5} delta="▲ 2 new" deltaTone="bad" />
-        <StatCard icon={ICONS.bugs} label="Open bugs" value={12} delta="▼ 3 fixed" deltaTone="good" />
-        <StatCard icon={ICONS.fix} label="Fix requests" value={3} delta="awaiting review" deltaTone="muted" />
+        <StatCard icon={ICONS.tasks} label="Open tasks" value={openTasks} delta="▲ 4 since Monday" deltaTone="good" />
+        <StatCard icon={ICONS.stuck} label="Stuck >2 days" value={STUCK_WORK.length} delta="▲ 2 new" deltaTone="bad" />
+        <StatCard icon={ICONS.bugs} label="Open bugs" value={openBugs} delta="▼ 3 fixed" deltaTone="good" />
+        <StatCard icon={ICONS.fix} label="Fix requests" value={fixRequests.length} delta="awaiting review" deltaTone="muted" />
       </div>
 
       <div className="th-main-grid">
@@ -106,8 +110,8 @@ export function Dashboard() {
         <div className="th-col">
           <Panel title="Recent AI updates">
             <div className="th-feed">
-              {RECENT_UPDATES.map((u) => (
-                <div className="th-feed-item" key={u.name + u.time}>
+              {activity.map((u) => (
+                <div className="th-feed-item" key={u.id}>
                   <div className="th-feed-dot" />
                   <div className="th-feed-txt">
                     <b>{u.name}</b>

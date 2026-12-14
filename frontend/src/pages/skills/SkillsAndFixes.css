@@ -7,10 +7,15 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 12px;
+  padding: 10px 12px;
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: 5px;
   background: var(--surface-2);
+}
+.th-skill-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 .th-skill-meta {
   flex: 1;
@@ -33,8 +38,37 @@
   gap: 10px;
   padding: 12px;
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: 5px;
   background: var(--surface-2);
+}
+.th-request-fix-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.th-request-fix-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.th-request-fix-form textarea {
+  font: inherit;
+  font-family: ui-monospace, 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 8px 10px;
+  min-height: 56px;
+  resize: vertical;
+}
+.th-request-fix-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
 }
 .th-fix-head {
   display: flex;
@@ -59,7 +93,7 @@
 .th-diff-new {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 4px;
   padding: 10px;
   color: var(--ink);
 }

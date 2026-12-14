@@ -1,10 +1,12 @@
 .th-badge {
-  font-size: 0.7rem;
+  font-size: 0.66rem;
   font-weight: 800;
-  padding: 3px 10px;
-  border-radius: 99px;
+  padding: 2px 7px;
+  border-radius: 3px;
   white-space: nowrap;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  font-family: ui-monospace, 'JetBrains Mono', monospace;
 }
 .th-badge-good {
   background: var(--good-soft);

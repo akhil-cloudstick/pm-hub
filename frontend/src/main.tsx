@@ -5,17 +5,23 @@ import './index.css'
 import App from './App.tsx'
 import { ThemeProvider } from './theme/ThemeProvider'
 import { RoleProvider } from './theme/RoleProvider'
+import { PermissionsProvider } from './theme/PermissionsProvider'
+import { AppDataProvider } from './data/store/AppDataProvider'
 import { ToastProvider } from './components/Toast'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <ThemeProvider>
       <RoleProvider>
-        <ToastProvider>
-          <BrowserRouter>
-            <App />
-          </BrowserRouter>
-        </ToastProvider>
+        <PermissionsProvider>
+          <AppDataProvider>
+            <ToastProvider>
+              <BrowserRouter>
+                <App />
+              </BrowserRouter>
+            </ToastProvider>
+          </AppDataProvider>
+        </PermissionsProvider>
       </RoleProvider>
     </ThemeProvider>
   </StrictMode>,

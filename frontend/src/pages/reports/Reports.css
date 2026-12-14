@@ -1,0 +1,28 @@
+.th-report-empty {
+  color: var(--muted);
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+.th-report-row {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.82rem;
+}
+
+.th-report-row:last-child {
+  border-bottom: none;
+}
+
+.th-report-head {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 4px;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.th-report-row p {
+  margin: 2px 0;
+  color: var(--ink);
+}
