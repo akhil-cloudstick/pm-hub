@@ -8,41 +8,30 @@
   gap: 6px;
   align-items: center;
 }
-.th-add-bug {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+.th-sheet-hint {
+  margin: 0 0 8px;
+  font-size: 0.78rem;
+  color: var(--muted);
 }
-.th-add-bug-row {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
+.th-bug-add-row {
+  background: var(--accent-soft);
 }
-.th-add-bug-row input {
-  flex: 1;
-  min-width: 150px;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  color: var(--ink);
-  border-radius: 8px;
-  padding: 8px 10px;
-  font-size: 0.85rem;
-}
-.th-add-bug textarea {
+.th-cell-input {
+  display: block;
   width: 100%;
-  min-height: 60px;
-  resize: vertical;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  color: var(--ink);
-  border-radius: 8px;
-  padding: 8px 10px;
+  font: inherit;
   font-size: 0.85rem;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 6px 8px;
+  margin-bottom: 4px;
 }
-.th-add-bug-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 8px;
+.th-cell-input-sub {
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-bottom: 0;
 }
 
 .th-bug-search {
@@ -138,6 +127,17 @@
   gap: 4px;
 }
 .th-bug-none {
+  color: var(--muted);
+}
+.th-attach-label-chip {
+  display: inline-block;
+  font-size: 0.66rem;
+  font-weight: 700;
+  font-family: ui-monospace, 'JetBrains Mono', monospace;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 1px 5px;
   color: var(--muted);
 }
 .th-bug-empty {

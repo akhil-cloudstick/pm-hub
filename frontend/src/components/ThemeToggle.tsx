@@ -6,10 +6,10 @@ export function ThemeToggle() {
   return (
     <div className="th-mode-toggle">
       <button type="button" className={mode === 'light' ? 'active' : ''} onClick={() => setMode('light')}>
-        ☀ Light
+        Light
       </button>
       <button type="button" className={mode === 'dark' ? 'active' : ''} onClick={() => setMode('dark')}>
-        ● Dark
+        Dark
       </button>
     </div>
   );

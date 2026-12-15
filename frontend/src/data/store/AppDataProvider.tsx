@@ -5,6 +5,7 @@ import { FIX_REQUESTS, SKILLS, type FixRequest, type Skill } from '../skills';
 import { ASSIGNED_WORK, UNASSIGNED_WORK, type WorkItem } from '../myWork';
 import { BUGS, type Bug } from '../bugs';
 import { RECENT_UPDATES as INITIAL_ACTIVITY } from '../dashboard';
+import type { Todo } from '../todos';
 
 export interface ActivityEntry {
   id: string;
@@ -17,6 +18,8 @@ export interface DailyUpdateEntry {
   id: string;
   person: string;
   project: string;
+  taskId?: string;
+  taskName?: string;
   done: string;
   pending: string;
   next: string;
@@ -27,6 +30,13 @@ export interface DailyUpdateEntry {
 interface AppDataContextValue {
   tasks: TaskRow[];
   addTask: (row: Omit<TaskRow, 'id'>) => void;
+  updatesForTask: (taskId: string) => DailyUpdateEntry[];
+
+  todos: Todo[];
+  addTodo: (text: string) => void;
+  toggleTodo: (id: string) => void;
+  deleteTodo: (id: string) => void;
+  convertTodoToTask: (todo: Todo, assignee: string) => void;
 
   notes: IntakeNote[];
   addNote: (note: Omit<IntakeNote, 'id'>) => void;
@@ -34,6 +44,8 @@ interface AppDataContextValue {
   dismissNote: (note: IntakeNote) => void;
 
   skills: Skill[];
+  addSkill: (skill: Omit<Skill, 'id'>) => void;
+  updateSkill: (id: string, patch: Partial<Omit<Skill, 'id'>>) => void;
   fixRequests: FixRequest[];
   addFixRequest: (req: Omit<FixRequest, 'id'>) => void;
   approveFixRequest: (req: FixRequest) => void;
@@ -62,8 +74,9 @@ const AppDataContext = createContext<AppDataContextValue | null>(null);
 
 export function AppDataProvider({ children }: { children: ReactNode }) {
   const [tasks, setTasks] = useState<TaskRow[]>(TASK_ROWS);
+  const [todos, setTodos] = useState<Todo[]>([]);
   const [notes, setNotes] = useState<IntakeNote[]>(INTAKE_NOTES);
-  const [skills] = useState<Skill[]>(SKILLS);
+  const [skills, setSkills] = useState<Skill[]>(SKILLS);
   const [fixRequests, setFixRequests] = useState<FixRequest[]>(FIX_REQUESTS);
   const [assigned, setAssigned] = useState<WorkItem[]>(ASSIGNED_WORK);
   const [unassigned, setUnassigned] = useState<WorkItem[]>(UNASSIGNED_WORK);
@@ -77,6 +90,38 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
 
   function addTask(row: Omit<TaskRow, 'id'>) {
     setTasks((prev) => [...prev, { id: `t-${Date.now()}`, ...row }]);
+  }
+  function updatesForTask(taskId: string) {
+    return updates.filter((u) => u.taskId === taskId);
+  }
+
+  function addTodo(text: string) {
+    setTodos((prev) => [{ id: `td-${Date.now()}`, text, done: false, createdAt: 'just now' }, ...prev]);
+  }
+  function toggleTodo(id: string) {
+    setTodos((prev) => prev.map((t) => (t.id === id ? { ...t, done: !t.done } : t)));
+  }
+  function deleteTodo(id: string) {
+    setTodos((prev) => prev.filter((t) => t.id !== id));
+  }
+  function convertTodoToTask(todo: Todo, assignee: string) {
+    setTodos((prev) => prev.filter((t) => t.id !== todo.id));
+    addTask({
+      level: 1,
+      name: `Task — ${todo.text}`,
+      assignee: assignee || 'Unassigned',
+      status: 'not-started',
+      percent: 0,
+      updated: 'just now',
+    });
+    logActivity({ name: 'You', text: `task created from todo: "${todo.text}"` });
+  }
+
+  function addSkill(skill: Omit<Skill, 'id'>) {
+    setSkills((prev) => [...prev, { id: `s-${Date.now()}`, ...skill }]);
+  }
+  function updateSkill(id: string, patch: Partial<Omit<Skill, 'id'>>) {
+    setSkills((prev) => prev.map((s) => (s.id === id ? { ...s, ...patch } : s)));
   }
 
   function addNote(note: Omit<IntakeNote, 'id'>) {
@@ -153,11 +198,19 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
       value={{
         tasks,
         addTask,
+        updatesForTask,
+        todos,
+        addTodo,
+        toggleTodo,
+        deleteTodo,
+        convertTodoToTask,
         notes,
         addNote,
         convertNoteToTask,
         dismissNote,
         skills,
+        addSkill,
+        updateSkill,
         fixRequests,
         addFixRequest,
         approveFixRequest,

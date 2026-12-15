@@ -134,7 +134,7 @@ export function MyWork() {
           {assigned.map((item) => (
             <div key={item.id} className="th-my-item">
               <ItemRow avatarLabel="●" title={item.title} subtitle={item.subtitle} trailing={statusBadge(item)} />
-              {item.handoffWarning && <div className="th-handoff-warning">⚠ {item.handoffWarning}</div>}
+              {item.handoffWarning && <div className="th-handoff-warning">Warning: {item.handoffWarning}</div>}
             </div>
           ))}
           {assigned.length === 0 && <p className="th-mywork-empty">Nothing assigned — claim something below.</p>}

@@ -1,16 +1,32 @@
 import { useState } from 'react';
 import { Button } from './Button';
 import { useToast } from './Toast';
+import { useAppData } from '../data/store/AppDataProvider';
+import { useRole } from '../theme/RoleProvider';
 import './DailyUpdateForm.css';
 
-export function DailyUpdateForm({ onClose }: { onClose: () => void }) {
+interface DailyUpdateFormProps {
+  onClose: () => void;
+  project?: string;
+  taskId?: string;
+  taskName?: string;
+}
+
+export function DailyUpdateForm({ onClose, project = 'CloudHouse ERP', taskId, taskName }: DailyUpdateFormProps) {
   const { show } = useToast();
+  const { user } = useRole();
+  const { addUpdate } = useAppData();
   const [done, setDone] = useState('');
   const [pending, setPending] = useState('');
   const [next, setNext] = useState('');
   const [link, setLink] = useState('');
 
   function submit() {
+    if (!done.trim() && !pending.trim() && !next.trim()) {
+      show('Add at least one line before saving');
+      return;
+    }
+    addUpdate({ person: user.name, project, taskId, taskName, done, pending, next, link: link || undefined });
     show('End-of-day update saved');
     onClose();
   }

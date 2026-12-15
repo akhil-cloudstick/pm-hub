@@ -7,19 +7,26 @@ import { useToast } from '../../components/Toast';
 import { useAppData } from '../../data/store/AppDataProvider';
 import { useRole } from '../../theme/RoleProvider';
 import { usePermissions } from '../../theme/PermissionsProvider';
+import type { Skill } from '../../data/skills';
 import './SkillsAndFixes.css';
 
 export function SkillsAndFixes() {
   const { show } = useToast();
   const { user } = useRole();
   const { canEdit } = usePermissions();
-  const { skills, fixRequests, addFixRequest, approveFixRequest, rejectFixRequest } = useAppData();
+  const { skills, addSkill, updateSkill, fixRequests, addFixRequest, approveFixRequest, rejectFixRequest } = useAppData();
   const [requestFor, setRequestFor] = useState<string | null>(null);
   const [oldCode, setOldCode] = useState('');
   const [newCode, setNewCode] = useState('');
   const [why, setWhy] = useState('');
+  const [showAdd, setShowAdd] = useState(false);
+  const [newName, setNewName] = useState('');
+  const [newMeta, setNewMeta] = useState('');
+  const [editId, setEditId] = useState<string | null>(null);
+  const [editName, setEditName] = useState('');
+  const [editMeta, setEditMeta] = useState('');
 
-  const canApprove = canEdit('skills', user.role);
+  const canManage = canEdit('skills', user.role);
 
   function approve(req: (typeof fixRequests)[number]) {
     approveFixRequest(req);
@@ -49,6 +56,31 @@ export function SkillsAndFixes() {
     setWhy('');
   }
 
+  function submitNewSkill() {
+    const n = newName.trim();
+    if (!n) {
+      show('Give the skill a name first');
+      return;
+    }
+    addSkill({ name: n, version: 1, meta: newMeta.trim() || 'just added', status: 'stable' });
+    show('Skill added');
+    setNewName('');
+    setNewMeta('');
+    setShowAdd(false);
+  }
+
+  function startEdit(skill: Skill) {
+    setEditId(skill.id);
+    setEditName(skill.name);
+    setEditMeta(skill.meta);
+  }
+  function saveEdit() {
+    if (!editId) return;
+    updateSkill(editId, { name: editName.trim(), meta: editMeta.trim() });
+    show('Skill updated');
+    setEditId(null);
+  }
+
   return (
     <>
       <div className="th-page-head">
@@ -62,29 +94,71 @@ export function SkillsAndFixes() {
             <option value="build">Build &amp; deploy</option>
             <option value="review">Code review</option>
           </Select>
+          {canManage && (
+            <Button variant="primary" onClick={() => setShowAdd((v) => !v)}>
+              + Add skill
+            </Button>
+          )}
         </div>
       </div>
 
+      {showAdd && (
+        <Panel title="Add a skill">
+          <div className="th-add-skill-form">
+            <input placeholder="Skill name" value={newName} onChange={(e) => setNewName(e.target.value)} />
+            <input placeholder="Short description" value={newMeta} onChange={(e) => setNewMeta(e.target.value)} />
+            <div className="th-add-skill-actions">
+              <Button variant="ghost" onClick={() => setShowAdd(false)}>
+                Cancel
+              </Button>
+              <Button variant="primary" onClick={submitNewSkill}>
+                Save skill
+              </Button>
+            </div>
+          </div>
+        </Panel>
+      )}
+
       <Panel title="Skills">
         <div className="th-row-list">
-          {skills.map((skill) => (
-            <div className="th-skill-row" key={skill.id}>
-              <div className="th-skill-meta">
-                <b>{skill.name}</b>
-                <span>
-                  v{skill.version} · {skill.meta}
-                </span>
+          {skills.map((skill) =>
+            editId === skill.id ? (
+              <div className="th-skill-row th-skill-row-edit" key={skill.id}>
+                <input value={editName} onChange={(e) => setEditName(e.target.value)} />
+                <input value={editMeta} onChange={(e) => setEditMeta(e.target.value)} />
+                <div className="th-skill-actions">
+                  <Button variant="ghost" onClick={() => setEditId(null)}>
+                    Cancel
+                  </Button>
+                  <Button variant="small-good" onClick={saveEdit}>
+                    Save
+                  </Button>
+                </div>
               </div>
-              <div className="th-skill-actions">
-                <Badge tone={skill.status === 'stable' ? 'good' : 'warn'}>
-                  {skill.status === 'stable' ? 'Stable' : 'Fix pending'}
-                </Badge>
-                <Button variant="ghost" onClick={() => setRequestFor(skill.id)}>
-                  Request a fix
-                </Button>
+            ) : (
+              <div className="th-skill-row" key={skill.id}>
+                <div className="th-skill-meta">
+                  <b>{skill.name}</b>
+                  <span>
+                    v{skill.version} · {skill.meta}
+                  </span>
+                </div>
+                <div className="th-skill-actions">
+                  <Badge tone={skill.status === 'stable' ? 'good' : 'warn'}>
+                    {skill.status === 'stable' ? 'Stable' : 'Fix pending'}
+                  </Badge>
+                  {canManage && (
+                    <Button variant="ghost" onClick={() => startEdit(skill)}>
+                      Edit
+                    </Button>
+                  )}
+                  <Button variant="ghost" onClick={() => setRequestFor(skill.id)}>
+                    Request a fix
+                  </Button>
+                </div>
               </div>
-            </div>
-          ))}
+            )
+          )}
         </div>
       </Panel>
 
@@ -131,7 +205,7 @@ export function SkillsAndFixes() {
                     Sent by {req.sentBy} · {req.sentAgo}
                   </span>
                 </div>
-                {canApprove && (
+                {canManage && (
                   <div className="th-fix-actions">
                     <Button variant="small-bad" onClick={() => reject(req)}>
                       Reject

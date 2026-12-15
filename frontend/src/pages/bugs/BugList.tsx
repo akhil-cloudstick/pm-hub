@@ -12,11 +12,11 @@ import { useRole } from '../../theme/RoleProvider';
 import type { Bug, BugAttachment } from '../../data/bugs';
 import './BugList.css';
 
-const ATTACHMENT_ICON: Record<BugAttachment['type'], string> = {
-  image: '🖼',
-  video: '🎬',
-  link: '🔗',
-  document: '📄',
+const ATTACHMENT_LABEL: Record<BugAttachment['type'], string> = {
+  image: 'IMG',
+  video: 'VID',
+  link: 'LINK',
+  document: 'DOC',
 };
 
 export function BugList() {
@@ -26,8 +26,9 @@ export function BugList() {
   const [moduleTab, setModuleTab] = useState('all');
   const [statusFilter, setStatusFilter] = useState('all');
   const [search, setSearch] = useState('');
-  const [showAdd, setShowAdd] = useState(false);
   const [showUpdateForm, setShowUpdateForm] = useState(false);
+
+  const [adding, setAdding] = useState(false);
   const [title, setTitle] = useState('');
   const [bugModule, setBugModule] = useState<Bug['module']>('billing');
   const [steps, setSteps] = useState('');
@@ -65,8 +66,21 @@ export function BugList() {
     setAttachments((prev) => prev.filter((_, idx) => idx !== i));
   }
 
-  function addBugSubmit() {
-    const t = title.trim() || 'Untitled bug';
+  function startAdd() {
+    setAdding(true);
+    setTitle('');
+    setSteps('');
+    setAttachments([]);
+  }
+  function cancelAdd() {
+    setAdding(false);
+  }
+  function saveAdd() {
+    const t = title.trim();
+    if (!t) {
+      show('Give the bug a title first');
+      return;
+    }
     addBug({
       number: '#new',
       title: t,
@@ -76,10 +90,7 @@ export function BugList() {
       reporter: user.name,
       attachments,
     });
-    setTitle('');
-    setSteps('');
-    setAttachments([]);
-    setShowAdd(false);
+    setAdding(false);
     show('Bug added');
   }
 
@@ -128,7 +139,7 @@ export function BugList() {
               Log end-of-day update
             </Button>
           )}
-          <Button variant="primary" onClick={() => setShowAdd((v) => !v)}>
+          <Button variant="primary" onClick={startAdd} disabled={adding}>
             + Add bug
           </Button>
         </div>
@@ -137,71 +148,6 @@ export function BugList() {
       {showUpdateForm && (
         <Panel title="End-of-day update — my bugs">
           <DailyUpdateForm onClose={() => setShowUpdateForm(false)} />
-        </Panel>
-      )}
-
-      {showAdd && (
-        <Panel>
-          <div className="th-add-bug">
-            <div className="th-add-bug-row">
-              <input type="text" placeholder="Bug title" value={title} onChange={(e) => setTitle(e.target.value)} />
-              <Select value={bugModule} onChange={(e) => setBugModule(e.target.value as Bug['module'])}>
-                <option value="billing">Module: Billing</option>
-                <option value="auth">Module: Auth</option>
-                <option value="reports">Module: Reports</option>
-              </Select>
-            </div>
-            <textarea placeholder="Steps to reproduce" value={steps} onChange={(e) => setSteps(e.target.value)} />
-
-            <div className="th-attach-section">
-              <span className="th-attach-label">Attachments</span>
-              <div className="th-attach-controls">
-                <label className="th-attach-btn">
-                  Image
-                  <input type="file" accept="image/*" multiple hidden onChange={(e) => onFiles(e, 'image')} />
-                </label>
-                <label className="th-attach-btn">
-                  Video
-                  <input type="file" accept="video/*" multiple hidden onChange={(e) => onFiles(e, 'video')} />
-                </label>
-                <label className="th-attach-btn">
-                  Document
-                  <input type="file" multiple hidden onChange={(e) => onFiles(e, 'document')} />
-                </label>
-                <input
-                  className="th-attach-link-input"
-                  placeholder="Paste a link…"
-                  value={linkInput}
-                  onChange={(e) => setLinkInput(e.target.value)}
-                  onKeyDown={(e) => e.key === 'Enter' && addLink()}
-                />
-                <Button variant="small" onClick={addLink}>
-                  Add link
-                </Button>
-              </div>
-              {attachments.length > 0 && (
-                <div className="th-attach-chips">
-                  {attachments.map((a, i) => (
-                    <span className="th-attach-chip" key={i}>
-                      {ATTACHMENT_ICON[a.type]} {a.name}
-                      <button onClick={() => removeAttachment(i)} aria-label={`Remove ${a.name}`}>
-                        ×
-                      </button>
-                    </span>
-                  ))}
-                </div>
-              )}
-            </div>
-
-            <div className="th-add-bug-actions">
-              <Button variant="ghost" onClick={() => setShowAdd(false)}>
-                Cancel
-              </Button>
-              <Button variant="primary" onClick={addBugSubmit}>
-                Save bug
-              </Button>
-            </div>
-          </div>
         </Panel>
       )}
 
@@ -217,6 +163,7 @@ export function BugList() {
       />
 
       <Panel>
+        <p className="th-sheet-hint">Click + Add bug for a new row, fill the cells directly, then save — like a spreadsheet.</p>
         <div className="th-tlist-wrap">
           <table className="th-tlist th-bug-table">
             <thead>
@@ -230,6 +177,79 @@ export function BugList() {
               </tr>
             </thead>
             <tbody>
+              {adding && (
+                <tr className="th-bug-add-row">
+                  <td className="th-bug-num">#new</td>
+                  <td>
+                    <input
+                      autoFocus
+                      className="th-cell-input"
+                      placeholder="Bug title"
+                      value={title}
+                      onChange={(e) => setTitle(e.target.value)}
+                    />
+                    <input
+                      className="th-cell-input th-cell-input-sub"
+                      placeholder="Steps to reproduce (optional)"
+                      value={steps}
+                      onChange={(e) => setSteps(e.target.value)}
+                    />
+                  </td>
+                  <td>
+                    <Select value={bugModule} onChange={(e) => setBugModule(e.target.value as Bug['module'])}>
+                      <option value="billing">Billing</option>
+                      <option value="auth">Auth</option>
+                      <option value="reports">Reports</option>
+                    </Select>
+                  </td>
+                  <td>{user.name}</td>
+                  <td>
+                    <div className="th-attach-controls">
+                      <label className="th-attach-btn">
+                        Image
+                        <input type="file" accept="image/*" multiple hidden onChange={(e) => onFiles(e, 'image')} />
+                      </label>
+                      <label className="th-attach-btn">
+                        Video
+                        <input type="file" accept="video/*" multiple hidden onChange={(e) => onFiles(e, 'video')} />
+                      </label>
+                      <label className="th-attach-btn">
+                        File
+                        <input type="file" multiple hidden onChange={(e) => onFiles(e, 'document')} />
+                      </label>
+                      <input
+                        className="th-attach-link-input"
+                        placeholder="Link…"
+                        value={linkInput}
+                        onChange={(e) => setLinkInput(e.target.value)}
+                        onKeyDown={(e) => e.key === 'Enter' && addLink()}
+                      />
+                    </div>
+                    {attachments.length > 0 && (
+                      <div className="th-attach-chips">
+                        {attachments.map((a, i) => (
+                          <span className="th-attach-chip" key={i}>
+                            {ATTACHMENT_LABEL[a.type]} {a.name}
+                            <button onClick={() => removeAttachment(i)} aria-label={`Remove ${a.name}`}>
+                              ×
+                            </button>
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                  </td>
+                  <td>
+                    <div className="th-bug-actions">
+                      <Button variant="ghost" onClick={cancelAdd}>
+                        Cancel
+                      </Button>
+                      <Button variant="small-good" onClick={saveAdd}>
+                        Save
+                      </Button>
+                    </div>
+                  </td>
+                </tr>
+              )}
               {visible.map((bug) => (
                 <tr key={bug.id}>
                   <td className="th-bug-num">{bug.number}</td>
@@ -243,8 +263,8 @@ export function BugList() {
                     {bug.attachments && bug.attachments.length > 0 ? (
                       <div className="th-bug-attach-cell">
                         {bug.attachments.map((a, i) => (
-                          <span key={i} title={a.name}>
-                            {ATTACHMENT_ICON[a.type]}
+                          <span key={i} title={a.name} className="th-attach-label-chip">
+                            {ATTACHMENT_LABEL[a.type]}
                           </span>
                         ))}
                       </div>
@@ -255,7 +275,7 @@ export function BugList() {
                   <td>{statusBadge(bug)}</td>
                 </tr>
               ))}
-              {visible.length === 0 && (
+              {!adding && visible.length === 0 && (
                 <tr>
                   <td colSpan={6} className="th-bug-empty">
                     No bugs match this filter.

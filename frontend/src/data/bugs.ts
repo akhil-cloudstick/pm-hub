@@ -1,8 +1,5 @@
-export interface BugAttachment {
-  type: 'image' | 'video' | 'link' | 'document';
-  name: string;
-  url?: string;
-}
+export type { Attachment as BugAttachment } from './attachments';
+import type { Attachment as BugAttachment } from './attachments';
 
 export interface Bug {
   id: string;

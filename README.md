@@ -6,6 +6,7 @@ A single source of truth for projects, tasks, bugs and skills, shared by Admins,
 
 - **Workflow / plan artifact** (original design — roles, flows A–G, MCP tools, build phases): https://claude.ai/artifact/8291YC8ihUmKuWfTFs58M3
 - **Finalized UI theme** (Slate Navy light / deep dark, desktop-app shell — source of truth for the design tokens in `frontend/src/styles/tokens.css`): https://claude.ai/artifact/KXehay1DHmR2GVshuGG3td
+- **Design system** (colors in both themes, type scale/fonts, spacing and radius — tokens and style only, no pages or components): https://claude.ai/artifact/HMEEdMvEjFowfXVGFDTuCJ
 
 ## Status
 

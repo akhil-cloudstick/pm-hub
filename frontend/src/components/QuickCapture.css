@@ -25,29 +25,54 @@
 .th-quick-overlay {
   position: fixed;
   inset: 0;
-  background: var(--overlay);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  background: transparent;
   z-index: 50;
 }
 
-.th-quick-modal {
-  width: 360px;
+.th-quick-panel {
+  position: fixed;
+  right: 24px;
+  bottom: 82px;
+  width: 340px;
+  max-height: 70vh;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 14px;
-  padding: 18px;
+  padding: 14px;
   box-shadow: var(--shadow-pop);
   display: flex;
   flex-direction: column;
   gap: 10px;
+  overflow: hidden;
 }
 
-.th-quick-modal h3 {
-  margin: 0;
-  font-size: 0.95rem;
+.th-quick-tabs {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 8px;
+}
+.th-quick-tabs button {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.th-quick-tabs button:hover {
+  background: var(--surface-2);
   color: var(--ink);
+}
+.th-quick-tabs button.active {
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+.th-quick-close {
+  margin-left: auto;
 }
 
 .th-quick-hint {
@@ -56,8 +81,17 @@
   color: var(--muted);
 }
 
-.th-quick-modal input,
-.th-quick-modal textarea {
+.th-quick-form,
+.th-quick-todo {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+}
+
+.th-quick-form input,
+.th-quick-form textarea,
+.th-todo-add input {
   font: inherit;
   font-size: 0.84rem;
   color: var(--ink);
@@ -67,7 +101,7 @@
   padding: 8px 10px;
 }
 
-.th-quick-modal textarea {
+.th-quick-form textarea {
   resize: vertical;
   min-height: 60px;
 }
@@ -76,4 +110,62 @@
   display: flex;
   justify-content: flex-end;
   gap: 8px;
+}
+
+.th-todo-add {
+  display: flex;
+  gap: 8px;
+}
+.th-todo-add input {
+  flex: 1;
+}
+
+.th-todo-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow-y: auto;
+}
+.th-todo-empty {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.th-todo-item {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 10px;
+  background: var(--surface-2);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.th-todo-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+.th-todo-check input {
+  accent-color: var(--accent);
+}
+.th-todo-check span {
+  font-size: 0.84rem;
+  color: var(--ink);
+}
+.th-todo-done {
+  text-decoration: line-through;
+  color: var(--muted) !important;
+}
+.th-todo-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+}
+.th-todo-convert {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
 }

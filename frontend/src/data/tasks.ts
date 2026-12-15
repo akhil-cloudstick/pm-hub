@@ -1,3 +1,5 @@
+import type { Attachment } from './attachments';
+
 export interface TaskRow {
   id: string;
   level: 0 | 1 | 2; // 0 = milestone, 1 = task, 2 = sub-task
@@ -6,6 +8,7 @@ export interface TaskRow {
   status: 'on-track' | 'in-progress' | 'blocked' | 'not-started';
   percent: number;
   updated: string;
+  attachments?: Attachment[];
 }
 
 export const TASK_ROWS: TaskRow[] = [
